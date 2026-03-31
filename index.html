@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aforismos Jurídicos</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600;700&display=swap');
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dark: #8B6914;
+    --bg-dark: #0D0D0D;
+    --bg-card: #141414;
+    --bg-card2: #1A1A1A;
+    --bg-sidebar: #111111;
+    --text-light: #F0E6D3;
+    --text-muted: #9A8A70;
+    --border: #2A2A2A;
+    --border-gold: #3A2E1A;
+    --shadow: rgba(0,0,0,0.8);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Crimson Text', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0A0A0A 0%, #1A1200 50%, #0A0A0A 100%);
+    border-bottom: 1px solid var(--gold-dark);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(201,168,76,0.15);
+  }
+
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 0 12px rgba(201,168,76,0.4);
+  }
+
+  .logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    line-height: 1.2;
+  }
+
+  .logo-sub {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  nav {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+
+  nav button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.5px;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+
+  nav button:hover, nav button.active {
+    color: var(--gold);
+    border-color: var(--gold-dark);
+    background: rgba(201,168,76,0.08);
+  }
+
+  nav button.active {
+    background: rgba(201,168,76,0.12);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ── AFORISMO DEL DÍA ── */
+  .day-banner {
+    background: linear-gradient(135deg, #0F0E00, #1C1800, #0F0E00);
+    border: 1px solid var(--gold-dark);
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 40px rgba(201,168,76,0.12);
+  }
+
+  .day-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .day-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  .day-latin {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.4;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 20px rgba(201,168,76,0.3);
+  }
+
+  .day-translation {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  .day-meta {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    color: var(--gold-dark);
+    letter-spacing: 1px;
+  }
+
+  .day-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--gold-dark);
+    background: rgba(201,168,76,0.08);
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+  }
+
+  .btn:hover {
+    background: rgba(201,168,76,0.18);
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(201,168,76,0.2);
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: #0A0800;
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+
+  .btn-gold:hover {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    box-shadow: 0 0 20px rgba(201,168,76,0.4);
+  }
+
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 0.65rem;
+  }
+
+  /* ── SEARCH ── */
+  .search-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 28px;
+  }
+
+  .search-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .search-input-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .search-input-wrap .icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold-dark);
+    font-size: 1rem;
+  }
+
+  .search-input {
+    width: 100%;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 14px 11px 40px;
+    color: var(--text-light);
+    font-family: 'Crimson Text', serif;
+    font-size: 1rem;
+    transition: border-color 0.25s;
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 2px rgba(201,168,76,0.1);
+  }
+
+  .search-input::placeholder { color: var(--text-muted); opacity: 0.6; }
+
+  .filter-select {
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 14px;
+    color: var(--text-light);
+    font-family: 'Crimson Text', serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.25s;
+    min-width: 160px;
+  }
+
+  .filter-select:focus { border-color: var(--gold-dark); }
+
+  .search-stats {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card:hover {
+    border-color: var(--gold-dark);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.1);
+    transform: translateY(-2px);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-number {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    color: var(--border);
+    letter-spacing: 1px;
+  }
+
+  .card-rama {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.58rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .card-latin {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+
+  .card-translation {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .card-explanation {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    opacity: 0.8;
+    margin-bottom: 14px;
+  }
+
+  .card-autor {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    color: var(--gold-dark);
+    letter-spacing: 0.5px;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .fav-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+
+  .fav-btn:hover, .fav-btn.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  .fav-btn.active { color: #FFD700; }
+
+  /* ── SHARE PANEL ── */
+  .share-panel {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+
+  .share-panel.open { display: flex; }
+
+  .share-modal {
+    background: var(--bg-card2);
+    border: 1px solid var(--gold-dark);
+    border-radius: 16px;
+    padding: 36px;
+    max-width: 480px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+    position: relative;
+  }
+
+  .share-modal h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .share-preview {
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .share-preview strong {
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .share-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .share-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.5px;
+    transition: all 0.25s;
+    text-decoration: none;
+    color: var(--text-muted);
+    background: var(--bg-dark);
+  }
+
+  .share-btn .icon { font-size: 1.5rem; }
+  .share-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
+  .share-btn.whatsapp:hover { border-color: #25D366; color: #25D366; background: rgba(37,211,102,0.07); }
+  .share-btn.facebook:hover { border-color: #1877F2; color: #1877F2; background: rgba(24,119,242,0.07); }
+  .share-btn.twitter:hover { border-color: #1DA1F2; color: #1DA1F2; background: rgba(29,161,242,0.07); }
+
+  .modal-close {
+    position: absolute;
+    top: 12px; right: 14px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.3rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+    transition: color 0.2s;
+  }
+
+  .modal-close:hover { color: var(--gold); }
+
+  /* ── IMAGE GENERATOR ── */
+  .gen-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) { .gen-wrap { grid-template-columns: 1fr; } }
+
+  .gen-controls {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+  }
+
+  .gen-controls h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 7px;
+  }
+
+  .form-group select, .form-group input[type=range] {
+    width: 100%;
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text-light);
+    font-family: 'Crimson Text', serif;
+    font-size: 0.95rem;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .form-group input[type=range] {
+    padding: 6px 0;
+    accent-color: var(--gold);
+  }
+
+  .canvas-wrap {
+    border: 1px solid var(--border-gold);
+    border-radius: 14px;
+    overflow: hidden;
+    position: sticky;
+    top: 90px;
+  }
+
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ── QUIZ ── */
+  .quiz-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .quiz-score {
+    display: flex;
+    gap: 20px;
+  }
+
+  .score-item {
+    text-align: center;
+  }
+
+  .score-num {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .score-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .quiz-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 16px;
+    padding: 36px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .quiz-type {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    letter-spacing: 3px;
+    color: var(--gold-dark);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .quiz-question {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+
+  .quiz-hint {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 480px) { .quiz-options { grid-template-columns: 1fr; } }
+
+  .quiz-option {
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    color: var(--text-light);
+    padding: 14px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Crimson Text', serif;
+    font-size: 1rem;
+    text-align: left;
+    transition: all 0.2s;
+    line-height: 1.4;
+  }
+
+  .quiz-option:hover:not(:disabled) {
+    border-color: var(--gold-dark);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .quiz-option.correct {
+    border-color: #4CAF50;
+    background: rgba(76,175,80,0.12);
+    color: #81C784;
+  }
+
+  .quiz-option.wrong {
+    border-color: #F44336;
+    background: rgba(244,67,54,0.1);
+    color: #EF9A9A;
+  }
+
+  .quiz-option:disabled { cursor: default; }
+
+  .quiz-feedback {
+    padding: 16px;
+    border-radius: 10px;
+    margin-top: 16px;
+    font-size: 1rem;
+    line-height: 1.6;
+    display: none;
+  }
+
+  .quiz-feedback.correct {
+    background: rgba(76,175,80,0.1);
+    border: 1px solid rgba(76,175,80,0.3);
+    color: #81C784;
+  }
+
+  .quiz-feedback.wrong {
+    background: rgba(244,67,54,0.08);
+    border: 1px solid rgba(244,67,54,0.25);
+    color: #EF9A9A;
+  }
+
+  .quiz-progress {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+
+  .quiz-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+
+  /* ── FAVORITOS ── */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+  }
+
+  .empty-state .icon { font-size: 3rem; margin-bottom: 16px; opacity: 0.4; }
+  .empty-state h3 { font-family: 'Cinzel', serif; color: var(--gold-dark); margin-bottom: 8px; font-size: 0.9rem; letter-spacing: 1px; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .section-title span {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 0;
+    font-weight: 400;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .fade-up { animation: fadeUp 0.4s ease forwards; }
+
+  .card:nth-child(1) { animation-delay: 0.02s; }
+  .card:nth-child(2) { animation-delay: 0.04s; }
+  .card:nth-child(3) { animation-delay: 0.06s; }
+  .card:nth-child(4) { animation-delay: 0.08s; }
+  .card:nth-child(5) { animation-delay: 0.10s; }
+  .card:nth-child(6) { animation-delay: 0.12s; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--bg-card2);
+    border: 1px solid var(--gold-dark);
+    color: var(--gold);
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.5px;
+    z-index: 9999;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 600px) {
+    .header-inner { padding: 12px 16px; gap: 10px; }
+    main { padding: 16px; }
+    .day-banner { padding: 24px 18px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    nav button { font-size: 0.65rem; padding: 6px 10px; }
+    .logo-text { font-size: 0.95rem; }
+    .quiz-card { padding: 24px 18px; }
+  }
+
+  /* ── QUIZ END ── */
+  .quiz-end {
+    text-align: center;
+    padding: 40px;
+  }
+
+  .quiz-end .big-score {
+    font-family: 'Cinzel', serif;
+    font-size: 4rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .ornament {
+    color: var(--gold-dark);
+    font-size: 1.2rem;
+    margin: 16px 0;
+    letter-spacing: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">⚖</div>
+      <div>
+        <div class="logo-text">AFORISMOS JURÍDICOS</div>
+        <div class="logo-sub">Sapientia Iuris · Biblioteca Latina</div>
+      </div>
+    </div>
+    <nav>
+      <button class="active" data-view="inicio" onclick="showView('inicio',this)">Inicio</button>
+      <button data-view="biblioteca" onclick="showView('biblioteca',this)">Biblioteca</button>
+      <button data-view="favoritos" onclick="showView('favoritos',this)">Favoritos</button>
+      <button data-view="generador" onclick="showView('generador',this)">Generar Imagen</button>
+      <button data-view="quiz" onclick="showView('quiz',this)">Quiz</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ══ INICIO ══ -->
+  <div id="view-inicio" class="view active">
+    <div class="day-banner fade-up" id="day-banner">
+      <div class="day-label">✦ Aforismo del Día ✦</div>
+      <div class="day-latin" id="day-latin"></div>
+      <div class="day-translation" id="day-translation"></div>
+      <div style="font-size:0.9rem;color:var(--text-light);opacity:0.75;line-height:1.6;max-width:600px;margin:0 auto 12px;" id="day-explanation"></div>
+      <div class="day-meta" id="day-meta"></div>
+      <div class="day-actions">
+        <button class="btn btn-gold" id="day-fav-btn" onclick="toggleFavDay()">☆ Favorito</button>
+        <button class="btn" onclick="openShare(currentDayId)">↑ Compartir</button>
+        <button class="btn" onclick="generateImageFor(currentDayId)">⬛ Crear Imagen</button>
+        <button class="btn" onclick="newRandomDay()">↺ Otro aforismo</button>
+      </div>
+    </div>
+
+    <!-- Search on home -->
+    <div class="section-title">Explorar Biblioteca <span>100 aforismos jurídicos en latín</span></div>
+    <div class="search-box">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="icon">🔍</span>
+          <input class="search-input" id="search-home" type="text" placeholder="Buscar aforismo, autor, significado…" oninput="performSearch(this.value,'home')">
+        </div>
+        <select class="filter-select" id="filter-home" onchange="performSearch(document.getElementById('search-home').value,'home')">
+          <option value="">Todas las ramas</option>
+        </select>
+        <button class="btn btn-gold" onclick="showView('biblioteca',document.querySelector('[data-view=biblioteca]'))">Ver todo →</button>
+      </div>
+      <div class="search-stats" id="search-stats-home"></div>
+    </div>
+    <div class="cards-grid" id="home-results"></div>
+  </div>
+
+  <!-- ══ BIBLIOTECA ══ -->
+  <div id="view-biblioteca" class="view">
+    <div class="section-title">Biblioteca Jurídica <span id="lib-count"></span></div>
+    <div class="search-box">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="icon">🔍</span>
+          <input class="search-input" id="search-lib" type="text" placeholder="Buscar por latinismo, significado, autor o rama…" oninput="performSearch(this.value,'lib')">
+        </div>
+        <select class="filter-select" id="filter-lib" onchange="performSearch(document.getElementById('search-lib').value,'lib')">
+          <option value="">Todas las ramas</option>
+        </select>
+      </div>
+      <div class="search-stats" id="search-stats-lib"></div>
+    </div>
+    <div class="cards-grid" id="lib-results"></div>
+  </div>
+
+  <!-- ══ FAVORITOS ══ -->
+  <div id="view-favoritos" class="view">
+    <div class="section-title">Mis Favoritos <span id="fav-count"></span></div>
+    <div class="cards-grid" id="fav-results"></div>
+    <div class="empty-state" id="fav-empty" style="display:none">
+      <div class="icon">☆</div>
+      <h3>Sin favoritos aún</h3>
+      <p style="font-size:0.95rem;">Marca aforismos con la estrella para guardarlos aquí.</p>
+    </div>
+  </div>
+
+  <!-- ══ GENERADOR ══ -->
+  <div id="view-generador" class="view">
+    <div class="section-title">Generador de Imagen</div>
+    <div class="gen-wrap">
+      <div class="gen-controls">
+        <h2>Configuración</h2>
+        <div class="form-group">
+          <label>Aforismo</label>
+          <select id="gen-select" onchange="renderCanvas()">
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Estilo de fondo</label>
+          <select id="gen-style" onchange="renderCanvas()">
+            <option value="classic">Clásico oscuro</option>
+            <option value="deep">Azul profundo</option>
+            <option value="burgundy">Borgoña</option>
+            <option value="forest">Verde selva</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tamaño de texto</label>
+          <input type="range" id="gen-size" min="24" max="56" value="36" oninput="renderCanvas()">
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="downloadCanvas()">⬇ Descargar imagen</button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="gen-canvas" width="1080" height="1080"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ QUIZ ══ -->
+  <div id="view-quiz" class="view">
+    <div class="quiz-wrap">
+      <div class="quiz-header">
+        <div class="section-title" style="border:none;margin:0;padding:0;">Modo Quiz</div>
+        <div class="quiz-score">
+          <div class="score-item"><div class="score-num" id="q-correct">0</div><div class="score-label">Correctas</div></div>
+          <div class="score-item"><div class="score-num" id="q-wrong">0</div><div class="score-label">Erradas</div></div>
+          <div class="score-item"><div class="score-num" id="q-streak">0</div><div class="score-label">Racha</div></div>
+        </div>
+      </div>
+      <div class="quiz-progress"><div class="quiz-progress-bar" id="q-bar" style="width:0%"></div></div>
+      <div class="quiz-card" id="quiz-card">
+        <div id="quiz-inner">
+          <div style="font-size:2rem;margin-bottom:20px;">⚖</div>
+          <div class="quiz-question">¿Listo para el desafío jurídico?</div>
+          <div class="quiz-hint" style="margin-bottom:32px;">Pon a prueba tu conocimiento de los aforismos del Derecho Romano y la tradición jurídica occidental.</div>
+          <button class="btn btn-gold" style="margin:0 auto;" onclick="startQuiz()">Comenzar Quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Share Modal -->
+<div class="share-panel" id="share-panel" onclick="closeShare(event)">
+  <div class="share-modal">
+    <button class="modal-close" onclick="closeShare()">✕</button>
+    <h3>✦ COMPARTIR AFORISMO ✦</h3>
+    <div class="share-preview" id="share-preview"></div>
+    <div class="share-btns">
+      <a class="share-btn whatsapp" id="share-wa" target="_blank" rel="noopener">
+        <span class="icon">💬</span>WhatsApp
+      </a>
+      <a class="share-btn facebook" id="share-fb" target="_blank" rel="noopener">
+        <span class="icon">📘</span>Facebook
+      </a>
+      <a class="share-btn twitter" id="share-tw" target="_blank" rel="noopener">
+        <span class="icon">🐦</span>Twitter
+      </a>
+    </div>
+    <button class="btn" style="width:100%;justify-content:center;" onclick="copyToClipboard()">📋 Copiar texto</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+//  BASE DE DATOS — 100 AFORISMOS JURÍDICOS
+// ══════════════════════════════════════════════
+const aforismos = [
+  { id:1, latin:"Nullum crimen, nulla poena sine lege", es:"Ningún crimen, ninguna pena sin ley", exp:"Principio fundamental que exige que tanto el delito como su pena estén previamente establecidos en una ley escrita, impidiendo la arbitrariedad del Estado.", autor:"Paul Johann Anselm von Feuerbach", rama:"Derecho Penal" },
+  { id:2, latin:"Iura novit curia", es:"El tribunal conoce el derecho", exp:"El juez no está limitado por los argumentos jurídicos de las partes; puede aplicar la norma correcta aun cuando las partes no la invoquen expresamente.", autor:"Tradición romana", rama:"Derecho Procesal" },
+  { id:3, latin:"In dubio pro reo", es:"En la duda, a favor del reo", exp:"Ante la falta de pruebas suficientes para condenar, el juez debe absolver al acusado. Garantía esencial del proceso penal.", autor:"Tradición romana", rama:"Derecho Penal" },
+  { id:4, latin:"Pacta sunt servanda", es:"Los pactos deben ser cumplidos", exp:"Los contratos obligan a las partes que los celebran y deben ejecutarse de buena fe, siendo la columna vertebral del derecho de los contratos.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:5, latin:"Nemo iudex in causa sua", es:"Nadie puede ser juez en su propia causa", exp:"Principio de imparcialidad que prohíbe a cualquier persona juzgar un asunto en el que tenga interés personal, garantizando la objetividad judicial.", autor:"Derecho Romano", rama:"Derecho Procesal" },
+  { id:6, latin:"Audi alteram partem", es:"Escucha también a la otra parte", exp:"Nadie puede ser condenado sin haber tenido la oportunidad de ser escuchado. Fundamento del derecho de defensa y el debido proceso.", autor:"Derecho Romano", rama:"Derecho Procesal" },
+  { id:7, latin:"Lex posterior derogat priori", es:"La ley posterior deroga a la anterior", exp:"Cuando dos normas del mismo rango regulan la misma materia, la más reciente prevalece sobre la más antigua, resolviendo conflictos temporales de leyes.", autor:"Derecho Romano", rama:"Teoría del Derecho" },
+  { id:8, latin:"Lex specialis derogat generali", es:"La ley especial deroga a la general", exp:"La norma específica que regula un caso concreto prevalece sobre la norma general, evitando que regulaciones genéricas anulen regulaciones particulares.", autor:"Derecho Romano", rama:"Teoría del Derecho" },
+  { id:9, latin:"Summum ius, summa iniuria", es:"El derecho supremo es la suprema injusticia", exp:"La aplicación rígida y excesivamente literal de la ley puede producir injusticias mayores que la flexibilización razonable de sus preceptos.", autor:"Marco Tulio Cicerón", rama:"Filosofía del Derecho" },
+  { id:10, latin:"Ignorantia legis neminem excusat", es:"La ignorancia de la ley no excusa a nadie", exp:"El desconocimiento de las normas jurídicas no libera de su cumplimiento ni de las consecuencias de su infracción, salvaguardando la seguridad jurídica.", autor:"Derecho Romano", rama:"Teoría del Derecho" },
+  { id:11, latin:"Res iudicata pro veritate habetur", es:"La cosa juzgada se tiene por verdad", exp:"Las resoluciones judiciales firmes adquieren fuerza de verdad legal y no pueden ser revisadas, garantizando la paz jurídica y la seguridad.", autor:"Derecho Romano", rama:"Derecho Procesal" },
+  { id:12, latin:"Da mihi factum, dabo tibi ius", es:"Dame el hecho, yo te daré el derecho", exp:"Las partes deben aportar los hechos al proceso; el juez aplica el derecho. Delimita la función de jueces y litigantes en el proceso.", autor:"Derecho Romano", rama:"Derecho Procesal" },
+  { id:13, latin:"Ubi societas, ibi ius", es:"Donde hay sociedad, hay derecho", exp:"El derecho es inseparable de la vida en comunidad; toda organización social genera normas que regulan la convivencia de sus miembros.", autor:"Marco Tulio Cicerón", rama:"Filosofía del Derecho" },
+  { id:14, latin:"Nemini nocere", es:"No dañar a nadie", exp:"Uno de los tres preceptos básicos del derecho romano según Ulpiano. Principio que obliga a evitar cualquier daño injustificado a terceros.", autor:"Domicio Ulpiano", rama:"Derecho Civil" },
+  { id:15, latin:"Suum cuique tribuere", es:"Dar a cada uno lo suyo", exp:"Segundo precepto del derecho romano. Concepción clásica de la justicia: dar a cada persona lo que le corresponde según su mérito y derecho.", autor:"Domicio Ulpiano", rama:"Filosofía del Derecho" },
+  { id:16, latin:"Honeste vivere", es:"Vivir honestamente", exp:"Primer precepto del derecho romano según Ulpiano. La conducta ética es el fundamento del orden jurídico y la convivencia civilizada.", autor:"Domicio Ulpiano", rama:"Filosofía del Derecho" },
+  { id:17, latin:"Nemo plus iuris transferre potest quam ipse habet", es:"Nadie puede transmitir más derecho del que tiene", exp:"Principio de protección del tráfico jurídico: quien transfiere un bien o derecho solo puede hacerlo en la medida en que sea titular de él.", autor:"Ulpiano", rama:"Derecho Civil" },
+  { id:18, latin:"Actori incumbit probatio", es:"La carga de la prueba incumbe al actor", exp:"Quien reclama algo debe probarlo. Regla fundamental de distribución de la carga probatoria en el proceso.", autor:"Derecho Romano", rama:"Derecho Procesal" },
+  { id:19, latin:"Ei incumbit probatio qui dicit, non qui negat", es:"La prueba incumbe a quien afirma, no a quien niega", exp:"Complementa el principio anterior: quien alega un hecho debe demostrarlo; la negación no requiere prueba, especialmente si es indefinida.", autor:"Paulo", rama:"Derecho Procesal" },
+  { id:20, latin:"Fumus boni iuris", es:"Humo de buen derecho", exp:"Apariencia de fundamento jurídico razonable, requisito para otorgar medidas cautelares junto con el periculum in mora.", autor:"Derecho Romano", rama:"Derecho Procesal" },
+  { id:21, latin:"Periculum in mora", es:"Peligro en la demora", exp:"El riesgo de que el retardo en la tutela judicial cause un daño irreparable, elemento esencial para decretar medidas cautelares urgentes.", autor:"Derecho Romano", rama:"Derecho Procesal" },
+  { id:22, latin:"Nemo tenetur seipsum accusare", es:"Nadie está obligado a acusarse a sí mismo", exp:"Derecho fundamental a no auto-incriminarse. Ningún acusado puede ser obligado a declarar contra sí mismo ni a confesar su culpabilidad.", autor:"Derecho Romano", rama:"Derecho Penal" },
+  { id:23, latin:"Non bis in idem", es:"No dos veces por lo mismo", exp:"Nadie puede ser juzgado ni sancionado dos veces por el mismo hecho. Garantía procesal y sustantiva de primer orden en el derecho penal.", autor:"Derecho Romano", rama:"Derecho Penal" },
+  { id:24, latin:"Habeas corpus", es:"Que tengas el cuerpo", exp:"Derecho fundamental que garantiza la libertad personal. Permite impugnar detenciones ilegales o arbitrarias ante un juez.", autor:"Magna Carta 1215", rama:"Derecho Constitucional" },
+  { id:25, latin:"Ius est ars boni et aequi", es:"El derecho es el arte de lo bueno y lo justo", exp:"Definición clásica del derecho formulada por Celso. La ciencia jurídica consiste en hallar soluciones buenas y equitativas para cada caso.", autor:"Celso", rama:"Filosofía del Derecho" },
+  { id:26, latin:"Rebus sic stantibus", es:"Estando así las cosas", exp:"Cláusula implícita que permite revisar o terminar un contrato cuando las circunstancias han cambiado de forma radical e imprevisible desde su celebración.", autor:"Bártolo de Sassoferrato", rama:"Derecho Civil" },
+  { id:27, latin:"Nulla poena sine culpa", es:"No hay pena sin culpa", exp:"El derecho penal moderno exige culpabilidad: no basta causar un daño, se requiere dolo o imprudencia. Prohíbe la responsabilidad objetiva en materia penal.", autor:"Derecho Romano", rama:"Derecho Penal" },
+  { id:28, latin:"Error communis facit ius", es:"El error común crea derecho", exp:"Cuando el error jurídico es compartido de forma generalizada, el ordenamiento puede proteger la situación creada para salvaguardar la seguridad del tráfico.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:29, latin:"Fraus omnia corrumpit", es:"El fraude lo corrompe todo", exp:"Los actos realizados en fraude de ley o con engaño no producen efectos jurídicos válidos; la mala fe destruye la protección del ordenamiento.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:30, latin:"In pari causa, possessor potior", es:"En igualdad de causa, mejor es quien posee", exp:"Cuando dos partes tienen igual título sobre una cosa, prefiere al poseedor actual, quien tiene la ventaja de no tener que probar nada.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:31, latin:"Exceptio veritatis", es:"Excepción de verdad", exp:"En el delito de injuria, la verdad de lo afirmado puede actuar como causa de exculpación o atenuación, pues el derecho no protege el honor frente a hechos ciertos.", autor:"Derecho Romano", rama:"Derecho Penal" },
+  { id:32, latin:"Lex iniusta non est lex", es:"Una ley injusta no es ley", exp:"Tesis iusnaturalista clásica: una norma que contradiga gravemente la justicia natural pierde su carácter de ley y no obliga en conciencia.", autor:"San Agustín de Hipona", rama:"Filosofía del Derecho" },
+  { id:33, latin:"Dura lex, sed lex", es:"La ley es dura, pero es la ley", exp:"La ley debe aplicarse aunque su resultado sea riguroso, pues la seguridad jurídica exige su observancia. Tensión permanente entre justicia y legalidad.", autor:"Domicio Ulpiano", rama:"Teoría del Derecho" },
+  { id:34, latin:"Nemo dat quod non habet", es:"Nadie da lo que no tiene", exp:"Equivalente latino del aforismo nemo plus iuris. En las transmisiones de bienes, el transmitente solo puede conferir los derechos que efectivamente posee.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:35, latin:"Consensus facit nuptias", es:"El consentimiento hace el matrimonio", exp:"El matrimonio es un acto de voluntad; el consentimiento libre y mutuo de los contrayentes es su elemento esencial e imprescindible.", autor:"Derecho Romano", rama:"Derecho de Familia" },
+  { id:36, latin:"In fraudem legis agere", es:"Actuar en fraude de ley", exp:"Conducta que, respetando formalmente la letra de la ley, elude su espíritu y finalidad para obtener un resultado prohibido por el ordenamiento.", autor:"Paulo", rama:"Teoría del Derecho" },
+  { id:37, latin:"Vigilantibus iura succurrunt", es:"El derecho favorece a quienes están atentos", exp:"El ordenamiento protege a quienes ejercen diligentemente sus derechos; quien duerme sobre ellos puede perderlos por prescripción o caducidad.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:38, latin:"Clausula rebus sic stantibus", es:"Cláusula mientras las cosas se mantengan así", exp:"Similar a rebus sic stantibus, indica que los contratos se entienden sujetos al mantenimiento de las circunstancias existentes al momento de su conclusión.", autor:"Bártolo de Sassoferrato", rama:"Derecho Internacional" },
+  { id:39, latin:"Lex mercatoria", es:"Ley de los mercaderes", exp:"Conjunto de usos, costumbres y prácticas surgidas espontáneamente en el comercio internacional, que forman un derecho autónomo aplicable a las transacciones globales.", autor:"Origen medieval", rama:"Derecho Comercial" },
+  { id:40, latin:"Jus cogens", es:"Derecho imperativo", exp:"Normas de derecho internacional que no admiten acuerdo en contrario y son obligatorias para todos los estados, como la prohibición del genocidio o la esclavitud.", autor:"Convención de Viena 1969", rama:"Derecho Internacional" },
+  { id:41, latin:"Erga omnes", es:"Frente a todos", exp:"Efectos de una norma o sentencia que se extienden a todos los sujetos del ordenamiento, no solo a las partes del proceso. Opuesto al efecto inter partes.", autor:"Derecho Romano", rama:"Derecho Constitucional" },
+  { id:42, latin:"Ultra vires", es:"Más allá de los poderes", exp:"Actuación de una persona jurídica o funcionario que excede sus facultades legalmente atribuidas, lo que genera nulidad o responsabilidad.", autor:"Common Law", rama:"Derecho Administrativo" },
+  { id:43, latin:"Bona fides", es:"Buena fe", exp:"Principio general del derecho que exige comportarse con lealtad, honradez y corrección en las relaciones jurídicas, tanto al contratar como al cumplir obligaciones.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:44, latin:"Mala fides superveniens non nocet", es:"La mala fe sobrevenida no perjudica", exp:"La buena fe se aprecia en el momento de adquirir o contratar; la mala fe posterior no destruye los efectos ya producidos bajo la buena fe inicial.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:45, latin:"Prior tempore, potior iure", es:"Primero en el tiempo, mejor en el derecho", exp:"En los conflictos entre derechos del mismo rango, prevalece el que se constituyó primero en el tiempo. Regla básica de concurrencia de derechos reales.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:46, latin:"Perpetua causa, perpetua actio", es:"Causa perpetua, acción perpetua", exp:"Las acciones basadas en derechos imprescriptibles pueden ejercitarse en cualquier momento, sin que el transcurso del tiempo las extinga.", autor:"Derecho Romano", rama:"Derecho Procesal" },
+  { id:47, latin:"Condemnatio in litem", es:"Condena al valor del litigio", exp:"Sanción procesal por la que el demandado que destruye o deteriora la cosa litigiosa durante el juicio responde por el valor que el actor declare bajo juramento.", autor:"Derecho Romano", rama:"Derecho Procesal" },
+  { id:48, latin:"Audiatur et altera pars", es:"Óigase también la otra parte", exp:"Versión amplificada del audi alteram partem. El contradictorio es esencial para un proceso justo; ambas partes deben ser escuchadas antes de decidir.", autor:"Séneca", rama:"Derecho Procesal" },
+  { id:49, latin:"Iura in re aliena", es:"Derechos sobre cosa ajena", exp:"Derechos reales limitados que recaen sobre bienes pertenecientes a otro, como el usufructo, la servidumbre o la prenda, limitando el dominio ajeno.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:50, latin:"Res nullius cedit primo occupanti", es:"La cosa de nadie corresponde al primer ocupante", exp:"Los bienes sin dueño pertenecen a quien los ocupa primero. Fundamento histórico de la apropiación de bienes vacantes.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:51, latin:"Superficies solo cedit", es:"Lo edificado cede al suelo", exp:"Principio de accesión: todo lo que se construye o planta sobre un terreno pertenece al dueño del suelo, salvo pacto en contrario.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:52, latin:"Nemo potest esse simul actor et iudex", es:"Nadie puede ser a la vez parte y juez", exp:"Refuerza el principio de imparcialidad judicial: la misma persona no puede ocupar simultáneamente la posición de parte interesada y de árbitro imparcial.", autor:"Derecho Romano", rama:"Derecho Procesal" },
+  { id:53, latin:"Exceptio doli", es:"Excepción de dolo", exp:"Defensa procesal que permite al demandado paralizar una acción cuando el demandante actúa con mala fe, aprovechándose de un error o engaño.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:54, latin:"Interpretatio cessat in claris", es:"La interpretación cesa cuando el texto es claro", exp:"Si la norma es clara en su letra, no hay necesidad de interpretarla; solo cuando el texto es oscuro o ambiguo se requiere recurrir a métodos interpretativos.", autor:"Derecho Romano", rama:"Teoría del Derecho" },
+  { id:55, latin:"Ad impossibilia nemo tenetur", es:"Nadie está obligado a lo imposible", exp:"El derecho no puede exigir conductas imposibles de cumplir; una obligación cuyo objeto es materialmente imposible es nula desde su origen.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:56, latin:"Lex retro non agit", es:"La ley no retrocede", exp:"Principio de irretroactividad: las leyes rigen para el futuro y no pueden aplicarse a situaciones anteriores a su entrada en vigor, salvo disposición expresa.", autor:"Derecho Romano", rama:"Teoría del Derecho" },
+  { id:57, latin:"Onus probandi", es:"Carga de la prueba", exp:"La obligación de demostrar los hechos afirmados en juicio recae sobre quien los invoca para obtener una ventaja jurídica.", autor:"Derecho Romano", rama:"Derecho Procesal" },
+  { id:58, latin:"Res inter alios acta", es:"Cosa hecha entre otros", exp:"Los contratos y actos jurídicos solo producen efectos entre quienes los celebraron; no pueden perjudicar ni beneficiar a terceros ajenos.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:59, latin:"Volenti non fit iniuria", es:"Al que consiente no se le hace daño", exp:"Quien libremente asume un riesgo o consiente en ser sometido a una acción no puede luego reclamar indemnización por el daño resultante.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:60, latin:"Quod omnes tangit ab omnibus approbari debet", es:"Lo que a todos atañe por todos debe ser aprobado", exp:"Principio medieval que fundamenta la participación colectiva en decisiones que afectan al grupo; antecedente histórico del principio democrático.", autor:"Justiniano", rama:"Derecho Constitucional" },
+  { id:61, latin:"Favor libertatis", es:"Favor de la libertad", exp:"Ante la duda, el intérprete debe inclinarse por la interpretación que amplíe la libertad del individuo, no la que la restrinja.", autor:"Derecho Romano", rama:"Derecho Constitucional" },
+  { id:62, latin:"Nulla poena sine processu", es:"No hay pena sin proceso", exp:"Nadie puede ser sancionado penalmente sin haberse celebrado un juicio previo con todas las garantías procesales establecidas por el ordenamiento.", autor:"Derecho Romano", rama:"Derecho Penal" },
+  { id:63, latin:"Testis unus, testis nullus", es:"Un testigo único es ningún testigo", exp:"El testimonio de un solo testigo es insuficiente para fundamentar una condena; se necesita pluralidad de pruebas o su corroboración.", autor:"Derecho Romano", rama:"Derecho Procesal" },
+  { id:64, latin:"Persona ficta", es:"Persona ficticia", exp:"La persona jurídica o moral es una creación del derecho, un ente ficticio al que el ordenamiento atribuye capacidad jurídica y personalidad propia.", autor:"Sinibaldo de Fieschi (Inocencio IV)", rama:"Derecho Civil" },
+  { id:65, latin:"Ius sanguinis", es:"Derecho de sangre", exp:"Criterio de atribución de la nacionalidad por descendencia, según el cual una persona adquiere la nacionalidad de sus padres independientemente del lugar de nacimiento.", autor:"Derecho Romano", rama:"Derecho Internacional" },
+  { id:66, latin:"Ius soli", es:"Derecho del suelo", exp:"Criterio de atribución de la nacionalidad por el territorio de nacimiento, con independencia de la nacionalidad de los progenitores.", autor:"Common Law", rama:"Derecho Internacional" },
+  { id:67, latin:"Pro libertate", es:"En favor de la libertad", exp:"Criterio interpretativo que, ante la duda, ordena optar por la solución que preserva o amplía la libertad individual.", autor:"Derecho Romano", rama:"Derecho Constitucional" },
+  { id:68, latin:"In dubio mitius", es:"En la duda, lo más benigno", exp:"En el derecho internacional y en materia sancionadora, ante la ambigüedad de una norma se aplica la interpretación más favorable al imputado.", autor:"Derecho Internacional", rama:"Derecho Internacional" },
+  { id:69, latin:"Iura novit curia, sed non ultra petita", es:"El tribunal conoce el derecho, pero no más allá de lo pedido", exp:"El juez aplica el derecho que corresponda, pero no puede conceder más de lo que la parte ha reclamado, respetando el principio dispositivo.", autor:"Tradición procesal", rama:"Derecho Procesal" },
+  { id:70, latin:"Interpretatio in favorem", es:"Interpretación a favor", exp:"En casos de ambigüedad, la norma o el contrato deben interpretarse a favor del deudor o del más débil, atenuando los efectos gravosos.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:71, latin:"Ius publicum privatorum pactis mutari non potest", es:"El derecho público no puede ser alterado por pactos privados", exp:"Las normas de orden público son indisponibles para los particulares; lo acordado entre privados no puede derogar preceptos de carácter público.", autor:"Papiniano", rama:"Teoría del Derecho" },
+  { id:72, latin:"Consuetudo est altera lex", es:"La costumbre es otra ley", exp:"La costumbre jurídica reiterada y aceptada como obligatoria constituye una fuente del derecho con valor normativo similar al de la ley.", autor:"Derecho Romano", rama:"Teoría del Derecho" },
+  { id:73, latin:"Fiat iustitia et pereat mundus", es:"Hágase justicia aunque el mundo perezca", exp:"Expresión radical del principio de justicia absoluta. Atribuida a Fernando I del Sacro Imperio, subraya la primacía de la justicia sobre cualquier otra consideración.", autor:"Fernando I del Sacro Imperio", rama:"Filosofía del Derecho" },
+  { id:74, latin:"Qui tacet consentire videtur", es:"El que calla parece que consiente", exp:"El silencio puede interpretarse como asentimiento cuando quien calla tenía el deber de hablar o de oponerse y no lo hizo.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:75, latin:"Expressa nocent, non expressa non nocent", es:"Lo expresado perjudica, lo no expresado no perjudica", exp:"En la interpretación de actos jurídicos, solo las declaraciones expresas crean obligaciones; las omisiones no generan consecuencias adversas.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:76, latin:"Cessante ratione legis, cessat lex ipsa", es:"Cesando la razón de la ley, cesa la ley misma", exp:"Cuando desaparece el fundamento o la finalidad que justificó una norma, esta pierde su aplicabilidad aunque siga vigente formalmente.", autor:"Derecho Canónico", rama:"Teoría del Derecho" },
+  { id:77, latin:"Poenalia sunt restringenda", es:"Las normas penales deben interpretarse restrictivamente", exp:"Las disposiciones que limitan derechos o imponen sanciones no admiten interpretación extensiva ni analógica; deben aplicarse en sus términos más estrictos.", autor:"Derecho Romano", rama:"Derecho Penal" },
+  { id:78, latin:"In dubio pro operario", es:"En la duda, a favor del trabajador", exp:"En el derecho laboral, las dudas sobre el alcance de una norma o de un contrato deben resolverse a favor del trabajador, parte más débil.", autor:"Derecho Laboral moderno", rama:"Derecho Laboral" },
+  { id:79, latin:"In dubio pro debitore", es:"En la duda, a favor del deudor", exp:"Regla de interpretación de los contratos: la ambigüedad se resuelve en beneficio del deudor, quien tiene la posición más gravosa en la obligación.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:80, latin:"Ius est quod iustum est", es:"El derecho es lo que es justo", exp:"Identificación entre derecho y justicia: la norma que no realiza la justicia no merece ser llamada derecho. Concepción iusnaturalista del ordenamiento.", autor:"Santo Tomás de Aquino", rama:"Filosofía del Derecho" },
+  { id:81, latin:"Nullus videtur dolo facere qui suo iure utitur", es:"No se considera que actúa con dolo quien usa su propio derecho", exp:"El ejercicio legítimo de un derecho propio excluye la responsabilidad, salvo que dicho ejercicio sea abusivo o contrario a la buena fe.", autor:"Gayo", rama:"Derecho Civil" },
+  { id:82, latin:"Nemo in propria turpitudine auditur", es:"Nadie es escuchado invocando su propia torpeza", exp:"Quien actuó ilícita o inmoralmente no puede invocar esa actuación para obtener un beneficio jurídico; se prohíbe aprovecharse de los propios actos indignos.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:83, latin:"Venire contra factum proprium non valet", es:"No vale venir contra los propios actos", exp:"Quien con su conducta ha generado una expectativa legítima en otro no puede luego actuar de manera contraria a esa conducta anterior.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:84, latin:"Ubi eadem ratio, ibi idem ius", es:"Donde hay la misma razón, hay el mismo derecho", exp:"Fundamento de la analogía jurídica: situaciones que presentan la misma ratio o justificación merecen el mismo tratamiento normativo.", autor:"Derecho Romano", rama:"Teoría del Derecho" },
+  { id:85, latin:"Favor debitoris", es:"Favor del deudor", exp:"Principio de derecho de obligaciones que orienta la interpretación a favor del deudor cuando la extensión de la obligación es dudosa.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:86, latin:"Nul ne peut se faire justice soi-même", es:"Nadie puede hacerse justicia por su propia mano", exp:"Prohibición de la autotutela o justicia privada; el Estado monopoliza el uso legítimo de la fuerza y la resolución coactiva de conflictos.", autor:"Derecho moderno", rama:"Teoría del Derecho" },
+  { id:87, latin:"Delegata potestas non potest delegari", es:"La potestad delegada no puede ser delegada", exp:"Quien ha recibido una competencia por delegación no puede a su vez delegar dicha competencia en un tercero, sin autorización expresa.", autor:"Derecho Romano", rama:"Derecho Administrativo" },
+  { id:88, latin:"Exceptio plurium concumbentium", es:"Excepción de relaciones con varios", exp:"Defensa procesal en acciones de filiación: el demandado alega que la madre mantuvo relaciones con múltiples hombres, creando duda sobre la paternidad.", autor:"Derecho Romano", rama:"Derecho de Familia" },
+  { id:89, latin:"Compos mentis", es:"Dueño de su mente", exp:"Quien se halla en plenas facultades mentales para entender y querer los actos jurídicos que realiza, condición necesaria para la validez de los actos.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:90, latin:"Aequitas est perfecta quaedam ratio", es:"La equidad es una razón perfecta", exp:"La equidad no es arbitrariedad sino la razón jurídica llevada a su máxima perfección, adaptada a las circunstancias particulares del caso.", autor:"Domicio Ulpiano", rama:"Filosofía del Derecho" },
+  { id:91, latin:"Iniuria non excusat iniuriam", es:"Una injuria no excusa otra injuria", exp:"El hecho de que la otra parte haya actuado injustamente no justifica que el afectado responda también de manera ilícita.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:92, latin:"Perpetuatio obligationis", es:"Perpetuación de la obligación", exp:"Si el deudor en mora destruye la cosa debida, sigue obligado a su valor aunque la pérdida se hubiera producido igualmente sin su culpa.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:93, latin:"Accessorium sequitur principale", es:"Lo accesorio sigue a lo principal", exp:"Los derechos y obligaciones accesorios siguen la suerte del derecho principal al que están unidos; extinguido el principal, se extingue el accesorio.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:94, latin:"Qui sentit commodum sentire debet et onus", es:"Quien siente el beneficio debe soportar la carga", exp:"Quien obtiene las ventajas de una situación jurídica debe también soportar los riesgos y obligaciones que le son correlativos.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:95, latin:"In dubio pro natura", es:"En la duda, a favor de la naturaleza", exp:"Principio moderno de derecho ambiental: ante la incertidumbre sobre el impacto de una actividad, debe optarse por la protección del medio ambiente.", autor:"Derecho Ambiental moderno", rama:"Derecho Ambiental" },
+  { id:96, latin:"Societas delinquere non potest", es:"Las sociedades no pueden delinquir", exp:"Principio clásico que negaba la responsabilidad penal de las personas jurídicas, hoy superado en muchos ordenamientos que admiten dicha responsabilidad.", autor:"Derecho Romano", rama:"Derecho Penal" },
+  { id:97, latin:"Ratio legis", es:"Razón de la ley", exp:"El fin o motivo que justificó la creación de una norma; elemento teleológico esencial para la correcta interpretación de los preceptos legales.", autor:"Derecho Romano", rama:"Teoría del Derecho" },
+  { id:98, latin:"Mutatis mutandis", es:"Cambiando lo que se deba cambiar", exp:"Fórmula que indica que se aplican las mismas reglas a un caso diferente realizando las adaptaciones necesarias por las particularidades de cada supuesto.", autor:"Derecho Romano", rama:"Teoría del Derecho" },
+  { id:99, latin:"Pacta de contrahendo", es:"Pactos para contratar", exp:"Acuerdos preparatorios o precontratos por los que las partes se obligan a celebrar en el futuro un contrato definitivo en los términos ya acordados.", autor:"Derecho Romano", rama:"Derecho Civil" },
+  { id:100, latin:"Ius naturale est quod natura omnia animalia docuit", es:"El derecho natural es lo que la naturaleza enseñó a todos los animales", exp:"Definición de Ulpiano del derecho natural como el conjunto de reglas instintivas comunes a hombres y animales, base de la teoría iusnaturalista.", autor:"Domicio Ulpiano", rama:"Filosofía del Derecho" }
+];
+
+// ── STATE ──
+let favorites = JSON.parse(localStorage.getItem('jur_favs') || '[]');
+let currentDayId = null;
+let quizState = { q:0, correct:0, wrong:0, streak:0, pool:[], answered:false };
+let shareTarget = null;
+let copyText = '';
+
+// ── INIT ──
+function init() {
+  populateFilters();
+  populateGenSelect();
+  setDayAforisma();
+  showHomeResults();
+  renderLibrary();
+  renderFavorites();
+}
+
+function populateFilters() {
+  const ramas = [...new Set(aforismos.map(a => a.rama))].sort();
+  ['filter-home','filter-lib'].forEach(id => {
+    const sel = document.getElementById(id);
+    ramas.forEach(r => {
+      const opt = document.createElement('option');
+      opt.value = r; opt.textContent = r;
+      sel.appendChild(opt);
+    });
+  });
+}
+
+function populateGenSelect() {
+  const sel = document.getElementById('gen-select');
+  aforismos.forEach(a => {
+    const opt = document.createElement('option');
+    opt.value = a.id;
+    opt.textContent = `#${a.id} — ${a.latin.substring(0,50)}`;
+    sel.appendChild(opt);
+  });
+  sel.addEventListener('change', renderCanvas);
+  renderCanvas();
+}
+
+// ── AFORISMO DEL DÍA ──
+function setDayAforisma() {
+  const today = new Date();
+  const seed = today.getFullYear() * 10000 + (today.getMonth()+1) * 100 + today.getDate();
+  const idx = seed % aforismos.length;
+  const a = aforismos[idx];
+  currentDayId = a.id;
+  document.getElementById('day-latin').textContent = `«${a.latin}»`;
+  document.getElementById('day-translation').textContent = a.es;
+  document.getElementById('day-explanation').textContent = a.exp;
+  document.getElementById('day-meta').textContent = `${a.autor} · ${a.rama}`;
+  updateDayFavBtn();
+}
+
+function newRandomDay() {
+  let newId;
+  do { newId = Math.floor(Math.random() * aforismos.length); } while (aforismos[newId].id === currentDayId);
+  const a = aforismos[newId];
+  currentDayId = a.id;
+  document.getElementById('day-latin').textContent = `«${a.latin}»`;
+  document.getElementById('day-translation').textContent = a.es;
+  document.getElementById('day-explanation').textContent = a.exp;
+  document.getElementById('day-meta').textContent = `${a.autor} · ${a.rama}`;
+  updateDayFavBtn();
+  const banner = document.getElementById('day-banner');
+  banner.style.animation = 'none';
+  requestAnimationFrame(() => { banner.style.animation = 'fadeUp 0.4s ease'; });
+}
+
+function updateDayFavBtn() {
+  const btn = document.getElementById('day-fav-btn');
+  if (favorites.includes(currentDayId)) {
+    btn.textContent = '★ Favorito'; btn.style.opacity = '1';
+  } else {
+    btn.textContent = '☆ Favorito'; btn.style.opacity = '0.85';
+  }
+}
+
+function toggleFavDay() {
+  toggleFav(currentDayId);
+  updateDayFavBtn();
+}
+
+// ── CARDS ──
+function buildCard(a, index) {
+  const isFav = favorites.includes(a.id);
+  return `<div class="card fade-up" style="animation-delay:${Math.min(index*0.05,0.3)}s">
+    <span class="card-number">#${String(a.id).padStart(3,'0')}</span>
+    <span class="card-rama">${a.rama}</span>
+    <div class="card-latin">«${a.latin}»</div>
+    <div class="card-translation">${a.es}</div>
+    <div class="card-explanation">${a.exp}</div>
+    <div class="card-autor">— ${a.autor}</div>
+    <div class="card-actions">
+      <button class="fav-btn ${isFav?'active':''}" onclick="toggleFav(${a.id},this)" title="Favorito">
+        ${isFav?'★':'☆'}
+      </button>
+      <button class="btn btn-sm" onclick="openShare(${a.id})">↑ Compartir</button>
+      <button class="btn btn-sm" onclick="generateImageFor(${a.id})">⬛ Imagen</button>
+    </div>
+  </div>`;
+}
+
+function filterAforismos(query, rama) {
+  const q = query.toLowerCase().trim();
+  return aforismos.filter(a => {
+    const matchRama = !rama || a.rama === rama;
+    const matchQ = !q || [a.latin, a.es, a.exp, a.autor, a.rama].some(f => f.toLowerCase().includes(q));
+    return matchRama && matchQ;
+  });
+}
+
+function performSearch(query, context) {
+  if (context === 'home') {
+    const rama = document.getElementById('filter-home').value;
+    const results = filterAforismos(query, rama);
+    const container = document.getElementById('home-results');
+    container.innerHTML = results.slice(0,12).map((a,i) => buildCard(a,i)).join('');
+    document.getElementById('search-stats-home').textContent =
+      query || rama ? `${results.length} resultado${results.length!==1?'s':''} encontrado${results.length!==1?'s':''}` : `Mostrando 12 de ${aforismos.length} aforismos`;
+  } else {
+    const rama = document.getElementById('filter-lib').value;
+    const results = filterAforismos(query, rama);
+    const container = document.getElementById('lib-results');
+    container.innerHTML = results.map((a,i) => buildCard(a,i)).join('');
+    document.getElementById('search-stats-lib').textContent =
+      `${results.length} aforismo${results.length!==1?'s':''} encontrado${results.length!==1?'s':''}`;
+    document.getElementById('lib-count').textContent = `(${results.length} de ${aforismos.length})`;
+  }
+}
+
+function showHomeResults() { performSearch('','home'); }
+function renderLibrary() { performSearch('','lib'); }
+
+function renderFavorites() {
+  const container = document.getElementById('fav-results');
+  const empty = document.getElementById('fav-empty');
+  const favs = aforismos.filter(a => favorites.includes(a.id));
+  document.getElementById('fav-count').textContent = `(${favs.length})`;
+  if (favs.length === 0) {
+    container.innerHTML = '';
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    container.innerHTML = favs.map((a,i) => buildCard(a,i)).join('');
+  }
+}
+
+// ── FAVORITES ──
+function toggleFav(id, btn) {
+  const idx = favorites.indexOf(id);
+  if (idx === -1) {
+    favorites.push(id);
+    showToast('Guardado en favoritos ★');
+  } else {
+    favorites.splice(idx, 1);
+    showToast('Eliminado de favoritos');
+  }
+  localStorage.setItem('jur_favs', JSON.stringify(favorites));
+  if (btn) {
+    const isFav = favorites.includes(id);
+    btn.textContent = isFav ? '★' : '☆';
+    btn.classList.toggle('active', isFav);
+  }
+  renderFavorites();
+  updateDayFavBtn();
+}
+
+// ── SHARE ──
+function openShare(id) {
+  const a = aforismos.find(x => x.id === id);
+  if (!a) return;
+  shareTarget = a;
+  const text = `«${a.latin}»\n"${a.es}"\n\n${a.exp}\n\n— ${a.autor} · ${a.rama}\n\n#AforismosJuridicos #DerechoRomano`;
+  copyText = text;
+  document.getElementById('share-preview').innerHTML = `<strong>«${a.latin}»</strong>"${a.es}"`;
+  const encoded = encodeURIComponent(text);
+  document.getElementById('share-wa').href = `https://wa.me/?text=${encoded}`;
+  document.getElementById('share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}&quote=${encoded}`;
+  document.getElementById('share-tw').href = `https://twitter.com/intent/tweet?text=${encoded}`;
+  document.getElementById('share-panel').classList.add('open');
+}
+
+function closeShare(e) {
+  if (!e || e.target === document.getElementById('share-panel')) {
+    document.getElementById('share-panel').classList.remove('open');
+  }
+}
+
+function copyToClipboard() {
+  navigator.clipboard.writeText(copyText).then(() => showToast('Copiado al portapapeles ✓')).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = copyText;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Copiado ✓');
+  });
+}
+
+// ── IMAGE GENERATOR ──
+const bgStyles = {
+  classic: { bg1:'#0A0800', bg2:'#1A1400', border:'#8B6914' },
+  deep:    { bg1:'#000814', bg2:'#001233', border:'#3A5A8C' },
+  burgundy:{ bg1:'#1A0008', bg2:'#2D0014', border:'#8C1A3A' },
+  forest:  { bg1:'#020A04', bg2:'#051A08', border:'#1A6B2A' }
+};
+
+function getAforismo(id) { return aforismos.find(a => a.id === parseInt(id)); }
+
+function renderCanvas() {
+  const canvas = document.getElementById('gen-canvas');
+  const ctx = canvas.getContext('2d');
+  const selId = document.getElementById('gen-select').value;
+  const style = document.getElementById('gen-style').value;
+  const fontSize = parseInt(document.getElementById('gen-size').value);
+  const a = getAforismo(selId) || aforismos[0];
+  const { bg1, bg2, border } = bgStyles[style] || bgStyles.classic;
+  const W = 1080, H = 1080;
+
+  // Background
+  const grad = ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0, bg1);
+  grad.addColorStop(0.5, bg2);
+  grad.addColorStop(1, bg1);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0,0,W,H);
+
+  // Border frame
+  ctx.strokeStyle = '#C9A84C';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(40,40,W-80,H-80);
+  ctx.strokeStyle = border;
+  ctx.lineWidth = 1;
+  ctx.strokeRect(52,52,W-104,H-104);
+
+  // Corner ornaments
+  function corner(x,y,fx,fy) {
+    ctx.strokeStyle = '#C9A84C'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x,y+fy*30); ctx.lineTo(x,y); ctx.lineTo(x+fx*30,y); ctx.stroke();
+  }
+  corner(60,60,1,1); corner(W-60,60,-1,1); corner(60,H-60,1,-1); corner(W-60,H-60,-1,-1);
+
+  // Top label
+  ctx.fillStyle = '#C9A84C';
+  ctx.font = `600 22px 'Cinzel', serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText('AFORISMO JURÍDICO', W/2, 110);
+
+  // Divider
+  const dg = ctx.createLinearGradient(160,0,W-160,0);
+  dg.addColorStop(0,'transparent'); dg.addColorStop(0.5,'#C9A84C'); dg.addColorStop(1,'transparent');
+  ctx.strokeStyle = dg; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(160,130); ctx.lineTo(W-160,130); ctx.stroke();
+
+  // Scales icon area
+  ctx.fillStyle = 'rgba(201,168,76,0.08)';
+  ctx.beginPath(); ctx.arc(W/2, 210, 50, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#C9A84C';
+  ctx.font = '60px serif';
+  ctx.fillText('⚖', W/2, 230);
+
+  // Latin text
+  ctx.fillStyle = '#E8C96A';
+  ctx.font = `italic ${fontSize}px 'Playfair Display', Georgia, serif`;
+  wrapText(ctx, `«${a.latin}»`, W/2, 320, W-200, fontSize*1.5);
+
+  // Translation
+  const translY = getWrappedY(ctx, `«${a.latin}»`, W/2, 320, W-200, fontSize*1.5);
+  ctx.fillStyle = '#9A8A70';
+  ctx.font = `italic ${Math.round(fontSize*0.6)}px 'Crimson Text', Georgia, serif`;
+  wrapText(ctx, `"${a.es}"`, W/2, translY+40, W-220, fontSize);
+
+  // Explanation
+  const expY = getWrappedY(ctx, `"${a.es}"`, W/2, translY+40, W-220, fontSize);
+  ctx.fillStyle = '#B0A090';
+  ctx.font = `${Math.round(fontSize*0.52)}px 'Crimson Text', Georgia, serif`;
+  wrapText(ctx, a.exp, W/2, expY+36, W-240, fontSize*0.9);
+
+  // Bottom divider
+  ctx.strokeStyle = dg; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(160,H-160); ctx.lineTo(W-160,H-160); ctx.stroke();
+
+  // Author
+  ctx.fillStyle = '#8B6914';
+  ctx.font = `600 ${Math.round(fontSize*0.5)}px 'Cinzel', serif`;
+  ctx.fillText(`— ${a.autor}`, W/2, H-120);
+  ctx.fillStyle = '#5A4A20';
+  ctx.font = `${Math.round(fontSize*0.45)}px 'Cinzel', serif`;
+  ctx.fillText(a.rama, W/2, H-88);
+  ctx.fillStyle = '#3A2E1A';
+  ctx.font = `500 18px 'Cinzel', serif`;
+  ctx.fillText('AforismosJuridicos.app', W/2, H-60);
+}
+
+function wrapText(ctx, text, x, y, maxW, lineH) {
+  const words = text.split(' ');
+  let line = '', cy = y;
+  for (let n=0; n<words.length; n++) {
+    const test = line + words[n] + ' ';
+    if (ctx.measureText(test).width > maxW && n>0) {
+      ctx.fillText(line.trim(), x, cy);
+      line = words[n] + ' ';
+      cy += lineH;
+    } else { line = test; }
+  }
+  ctx.fillText(line.trim(), x, cy);
+}
+
+function getWrappedY(ctx, text, x, y, maxW, lineH) {
+  const words = text.split(' ');
+  let line = '', cy = y;
+  for (let n=0; n<words.length; n++) {
+    const test = line + words[n] + ' ';
+    if (ctx.measureText(test).width > maxW && n>0) { line = words[n]+' '; cy += lineH; }
+    else { line = test; }
+  }
+  return cy;
+}
+
+function downloadCanvas() {
+  const a = document.createElement('a');
+  a.download = 'aforismo-juridico.png';
+  a.href = document.getElementById('gen-canvas').toDataURL('image/png');
+  a.click();
+  showToast('Imagen descargada ✓');
+}
+
+function generateImageFor(id) {
+  document.getElementById('gen-select').value = id;
+  renderCanvas();
+  showView('generador', document.querySelector('[data-view=generador]'));
+}
+
+// ── QUIZ ──
+function startQuiz() {
+  quizState = { q:0, correct:0, wrong:0, streak:0, pool: shuffle([...aforismos]).slice(0,20), answered:false };
+  updateScores();
+  nextQuestion();
+}
+
+function shuffle(arr) {
+  for (let i=arr.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function nextQuestion() {
+  const { q, pool } = quizState;
+  if (q >= pool.length) { showQuizEnd(); return; }
+  const a = pool[q];
+  quizState.answered = false;
+  const progress = (q / pool.length) * 100;
+  document.getElementById('q-bar').style.width = progress + '%';
+
+  // Question type: alternates between "guess translation" and "guess author"
+  const type = q % 3;
+  let questionText, hintText, correctAnswer, wrongAnswers, qType;
+
+  if (type === 0) {
+    // Guess the translation
+    qType = 'ADIVINA LA TRADUCCIÓN';
+    questionText = a.latin;
+    hintText = `Rama: ${a.rama}`;
+    correctAnswer = a.es;
+    wrongAnswers = shuffle(aforismos.filter(x=>x.id!==a.id)).slice(0,3).map(x=>x.es);
+  } else if (type === 1) {
+    // Guess the author
+    qType = 'ADIVINA EL AUTOR';
+    questionText = `«${a.latin}»`;
+    hintText = `"${a.es}"`;
+    correctAnswer = a.autor;
+    wrongAnswers = shuffle([...new Set(aforismos.filter(x=>x.id!==a.id&&x.autor!==a.autor).map(x=>x.autor))]).slice(0,3);
+  } else {
+    // Guess the rama
+    qType = 'ADIVINA LA RAMA DEL DERECHO';
+    questionText = `«${a.latin}»`;
+    hintText = `"${a.es}"`;
+    correctAnswer = a.rama;
+    wrongAnswers = shuffle([...new Set(aforismos.filter(x=>x.id!==a.id&&x.rama!==a.rama).map(x=>x.rama))]).slice(0,3);
+  }
+
+  const options = shuffle([correctAnswer, ...wrongAnswers.slice(0,3)]);
+  document.getElementById('quiz-inner').innerHTML = `
+    <div class="quiz-type">${qType} · Pregunta ${q+1} de ${pool.length}</div>
+    <div class="quiz-question">${questionText}</div>
+    <div class="quiz-hint">${hintText}</div>
+    <div class="quiz-options">
+      ${options.map(opt => `<button class="quiz-option" onclick="answerQuiz(this,'${escQ(opt)}','${escQ(correctAnswer)}',${a.id})">${opt}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="quiz-fb"></div>
+  `;
+}
+
+function escQ(s) { return s.replace(/'/g,"\\'"); }
+
+function answerQuiz(btn, chosen, correct, aId) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  const a = aforismos.find(x=>x.id===aId);
+  const isCorrect = chosen === correct;
+  const fb = document.getElementById('quiz-fb');
+
+  document.querySelectorAll('.quiz-option').forEach(b => {
+    b.disabled = true;
+    if (b.textContent.trim() === correct) b.classList.add('correct');
+    else if (b === btn) b.classList.add('wrong');
+  });
+
+  if (isCorrect) {
+    quizState.correct++;
+    quizState.streak++;
+    fb.className = 'quiz-feedback correct';
+    fb.innerHTML = `✓ ¡Correcto! ${quizState.streak>1?`Racha de ${quizState.streak} ✦`:''}`;
+  } else {
+    quizState.wrong++;
+    quizState.streak = 0;
+    fb.className = 'quiz-feedback wrong';
+    fb.innerHTML = `✗ Incorrecto. La respuesta correcta es: <strong>${correct}</strong>`;
+  }
+
+  fb.innerHTML += `<br><small style="opacity:0.8;display:block;margin-top:6px;">${a.exp}</small>`;
+  fb.style.display = 'block';
+
+  updateScores();
+  quizState.q++;
+  setTimeout(nextQuestion, 2600);
+}
+
+function updateScores() {
+  document.getElementById('q-correct').textContent = quizState.correct;
+  document.getElementById('q-wrong').textContent = quizState.wrong;
+  document.getElementById('q-streak').textContent = quizState.streak;
+}
+
+function showQuizEnd() {
+  const { correct, wrong, pool } = quizState;
+  const pct = Math.round((correct/pool.length)*100);
+  let msg = pct>=80 ? '¡Excelente dominio del derecho!' : pct>=60 ? '¡Buen resultado!' : pct>=40 ? 'Sigue practicando.' : 'Revisa la biblioteca y vuelve a intentarlo.';
+  document.getElementById('q-bar').style.width = '100%';
+  document.getElementById('quiz-inner').innerHTML = `
+    <div class="quiz-end">
+      <div class="ornament">· ✦ ·</div>
+      <div class="big-score">${pct}%</div>
+      <div style="color:var(--text-muted);margin:8px 0 4px;">${correct} correctas de ${pool.length}</div>
+      <div class="ornament">· ✦ ·</div>
+      <div style="font-family:'Playfair Display',serif;font-style:italic;color:var(--gold-light);font-size:1.1rem;margin:12px 0 24px;">${msg}</div>
+      <button class="btn btn-gold" onclick="startQuiz()">↺ Nuevo Quiz</button>
+    </div>
+  `;
+}
+
+// ── NAVIGATION ──
+function showView(id, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (id === 'favoritos') renderFavorites();
+  if (id === 'generador') setTimeout(renderCanvas, 100);
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._to);
+  t._to = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ── START ──
+window.addEventListener('load', init);
+</script>
+</body>
+</html>
